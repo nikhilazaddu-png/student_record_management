@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Add Student | Student Records{% endblock %}
+
+{% block content %}
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <h1 class="h2 mb-4">Add student</h1>
+                    {% include "students/_student_form.html" with submit_label="Add student" %}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -30,6 +30,15 @@ class StudentViewTests(TestCase):
         )
         self.assertContains(response, 'Alice Example')
 
+    def test_add_and_edit_pages_use_their_expected_templates(self):
+        response = self.client.get(reverse('students:add_student'))
+        self.assertTemplateUsed(response, 'students/add_student.html')
+
+        response = self.client.get(
+            reverse('students:edit_student', args=[self.student.pk])
+        )
+        self.assertTemplateUsed(response, 'students/edit_student.html')
+
     def test_add_student_saves_valid_form(self):
         response = self.client.post(
             reverse('students:add_student'),

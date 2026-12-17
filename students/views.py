@@ -41,8 +41,8 @@ def add_student(request):
 
     return render(
         request,
-        'students/student_form.html',
-        {'form': form, 'student': None},
+        'students/add_student.html',
+        {'form': form},
     )
 
 
@@ -61,7 +61,7 @@ def edit_student(request, student_id):
 
     return render(
         request,
-        'students/student_form.html',
+        'students/edit_student.html',
         {'form': form, 'student': student},
     )
 

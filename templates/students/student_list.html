@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Students | Student Records{% endblock %}
+
+{% block content %}
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <h1 class="h2 mb-1">Students</h1>
+            <p class="text-muted mb-0">
+                {{ total_students }} student{{ total_students|pluralize }} in total
+            </p>
+        </div>
+        <a class="btn btn-primary" href="{% url 'students:add_student' %}">Add student</a>
+    </div>
+
+    <form method="get" class="row g-2 mb-4" role="search">
+        <div class="col-sm">
+            <label class="visually-hidden" for="student-search">Search students</label>
+            <input
+                class="form-control"
+                id="student-search"
+                type="search"
+                name="q"
+                value="{{ search_query }}"
+                placeholder="Search by name or roll number"
+            >
+        </div>
+        <div class="col-auto">
+            <button class="btn btn-outline-primary" type="submit">Search</button>
+            {% if search_query %}
+                <a class="btn btn-outline-secondary" href="{% url 'students:student_list' %}">Clear</a>
+            {% endif %}
+        </div>
+    </form>
+
+    <div class="table-responsive bg-white border rounded">
+        <table class="table table-striped table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th scope="col">Roll number</th>
+                    <th scope="col">Student name</th>
+                    <th scope="col">Age</th>
+                    <th scope="col">Gender</th>
+                    <th scope="col">Department</th>
+                    <th scope="col">Email</th>
+                    <th scope="col">Phone</th>
+                    <th scope="col">Marks</th>
+                    <th scope="col">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for student in students %}
+                    <tr>
+                        <td>{{ student.roll_number }}</td>
+                        <td>{{ student.student_name }}</td>
+                        <td>{{ student.age }}</td>
+                        <td>{{ student.get_gender_display }}</td>
+                        <td>{{ student.department }}</td>
+                        <td>{{ student.email }}</td>
+                        <td>{{ student.phone }}</td>
+                        <td>{{ student.marks|floatformat:2 }}</td>
+                        <td class="text-nowrap">
+                            <a class="btn btn-sm btn-outline-primary" href="{% url 'students:edit_student' student.pk %}">
+                                Edit
+                            </a>
+                            <a class="btn btn-sm btn-outline-danger" href="{% url 'students:delete_student' student.pk %}">
+                                Delete
+                            </a>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="9" class="text-center text-muted py-4">
+                            {% if search_query %}
+                                No students match "{{ search_query }}".
+                            {% else %}
+                                No students have been added yet.
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}
